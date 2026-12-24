@@ -1,14 +1,19 @@
-package com.example.demo.comtroller;
+package com.example.demo.controller;
 
 import com.example.demo.dto.BoardDTO;
+import com.example.demo.service.BoardService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
+@RequiredArgsConstructor
 @RequestMapping("/board")
 public class BoardController {
+    private final BoardService boardService;
+
     @GetMapping("/save")
     public String saveForm() {
         return "save";
@@ -17,6 +22,7 @@ public class BoardController {
     @PostMapping("/save")
     public String save(BoardDTO boardDTO) {
         System.out.println("boardDTO = " + boardDTO);
+        boardService.save(boardDTO);
         return "index";
     }
 }
