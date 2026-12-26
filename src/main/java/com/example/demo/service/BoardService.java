@@ -27,6 +27,6 @@ public class BoardService {
             boardDTOList.add(BoardDTO.toBoardDTO(boardEntity));
         }
         return boardDTOList;
-        }
+
     }
 }
