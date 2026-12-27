@@ -34,8 +34,8 @@ public class BoardEntity extends BaseTimeEntity{
         BoardEntity boardEntity = new BoardEntity();
         boardEntity.boardWriter = boardDTO.getBoardWriter();
         boardEntity.boardPass = boardDTO.getBoardPass();
-        boardEntity.boardTitle = boardEntity.getBoardTitle();
-        boardEntity.boardContents = boardEntity.getBoardContents();
+        boardEntity.boardTitle = boardDTO.getBoardTitle();
+        boardEntity.boardContents = boardDTO.getBoardContents();
         boardEntity.boardHits = 0;
         return boardEntity;
     }

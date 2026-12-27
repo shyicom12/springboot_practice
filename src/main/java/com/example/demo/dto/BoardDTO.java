@@ -18,7 +18,7 @@ public class BoardDTO {
     private String boardTitle;
     private String boardContents;
     private int boardHits;
-    private String boardCreateAt;
+    private String boardCreatedAt;
 
     private String dateFormat(LocalDateTime date) {
         if (date == null)
@@ -29,13 +29,13 @@ public class BoardDTO {
 
     public static BoardDTO toBoardDTO(BoardEntity boardEntity) {
     BoardDTO boardDTO = new BoardDTO();
-    boardDTO.setId(boardDTO.getId());
-    boardDTO.setBoardWriter(boardDTO.getBoardWriter());
-    boardDTO.setBoardTitle(boardDTO.getBoardTitle());
-    boardDTO.setBoardPass(boardDTO.getBoardPass());
-    boardDTO.setBoardContents(boardDTO.getBoardContents());
-    boardDTO.setBoardHits(boardDTO.getBoardHits());
-    boardDTO.setBoardCreateAt(boardDTO.dateFormat(boardEntity.getCreatedAt()));
+    boardDTO.setId(boardEntity.getId());
+    boardDTO.setBoardWriter(boardEntity.getBoardWriter());
+    boardDTO.setBoardTitle(boardEntity.getBoardTitle());
+    boardDTO.setBoardPass(boardEntity.getBoardPass());
+    boardDTO.setBoardContents(boardEntity.getBoardContents());
+    boardDTO.setBoardHits(boardEntity.getBoardHits());
+    boardDTO.setBoardCreatedAt(boardDTO.dateFormat(boardEntity.getCreatedAt()));
 
     return boardDTO;
 
