@@ -3,9 +3,9 @@ package com.example.demo.service;
 import com.example.demo.dto.BoardDTO;
 import com.example.demo.entity.BoardEntity;
 import com.example.demo.repository.BoardRepository;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,5 +46,20 @@ public class BoardService {
             return null;
         }
 
+    }
+
+    public void delete(Long id) {
+        boardRepository.deleteById(id);
+    }
+
+    @Transactional
+    public void update(BoardDTO boardDTO) {
+        BoardEntity boardEntity = boardRepository.findById(boardDTO.getId()).orElseThrow(() ->
+                        new IllegalArgumentException("해당 게시글을 찾을 수 없습니다."));
+        if (boardEntity.getBoardPass().equals(boardDTO.getUpdatePass())) {
+            boardEntity.update(boardDTO);
+        } else {
+            throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
+        }
     }
 }
